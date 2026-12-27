@@ -74,11 +74,13 @@
   .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
   .page .cue { margin: 56px 0 0; color: var(--muted); }
 
-  /* the float-library field, played by the scroll */
+  /* the float-library field: the scroll types into it until the visitor takes over */
   .field { position: relative; padding-top: 18px; margin: 0 0 30px; max-width: 420px; }
   .field .flabel { position: absolute; left: 16px; top: 33px; color: var(--muted); font-size: 16px; transition: top 0.35s var(--out), left 0.35s var(--out), font-size 0.35s var(--out), color 0.35s; }
-  .field .box { height: 50px; border: 1.5px solid var(--line); padding: 0 16px; display: flex; align-items: center; font-size: 16px; background: #fff; }
-  .field .caret { width: 9px; height: 2px; background: var(--accent); margin: 14px 0 0 2px; align-self: center; }
+  .field .flabel { pointer-events: none; }
+  .field .box { display: block; width: 100%; height: 50px; border: 1.5px solid var(--line); border-radius: 0; padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; caret-color: var(--accent); outline: none; transition: border-color 0.2s; }
+  .field .box:focus, .field.is-filled .box:focus { border-color: var(--accent); }
+  .page p.try { margin: -18px 0 30px; color: var(--muted); }
   .field.is-filled .flabel { top: -4px; left: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
   .field.is-filled .box { border-color: var(--ink); }
 
@@ -145,7 +147,8 @@
     <p class="eyebrow label" data-reveal>Stage 02</p>
     <h2 id="float-title" data-reveal style="--i:1">float-library</h2>
     <p data-reveal style="--i:2">JavaFX inputs whose name sits inside them while empty, then slides up once you type. With frames and labels drawn to match, so a whole form shares one look.</p>
-    <div class="field" aria-hidden="true" data-reveal style="--i:3"><span class="flabel">Module name</span><div class="box"><span class="typed"></span><span class="caret"></span></div></div>
+    <div class="field" data-reveal style="--i:3"><label class="flabel" for="try-field">Module name</label><input class="box" id="try-field" type="text" autocomplete="off" spellcheck="false" maxlength="40"></div>
+    <p class="try label" data-reveal style="--i:3">Try it: clear the field, then type</p>
     <div class="facts label" data-reveal style="--i:4"><span>Java 27</span><span>JavaFX 27</span><span>Started December 2026</span></div>
     <a class="btn" href="https://github.com/gd4mn/float-library" data-reveal style="--i:5">View the repository ↗</a>
   </section>
@@ -296,12 +299,16 @@
     lastS = null;
   };
 
-  /* the float-library field types as its page reaches the middle */
+  /* the float-library field: a real input. Until the visitor touches it, the scroll types a
+     sample into it as its page reaches the middle; the name floats up whenever it holds text. */
   const floatSec = document.querySelector('#float');
   const field = floatSec.querySelector('.field');
-  const typed = floatSec.querySelector('.typed');
+  const input = field.querySelector('input');
   const TYPED = 'Goblin Hollow';
-  let chars = -1;
+  let chars = -1, touched = false;
+  const sync = () => field.classList.toggle('is-filled', input.value.length > 0);
+  input.addEventListener('focus', () => { touched = true; });
+  input.addEventListener('input', () => { touched = true; sync(); });
 
   const frame = (t) => {
     lenis?.raf(t);
@@ -318,10 +325,10 @@
       }
       const mid = floatSec.offsetTop + floatSec.offsetHeight / 2 - vh / 2;
       const n = Math.round(range(s, mid - vh * 0.45, mid - vh * 0.05) * TYPED.length);
-      if (n !== chars) {
+      if (n !== chars && !touched) {
         chars = n;
-        typed.textContent = TYPED.slice(0, n);
-        field.classList.toggle('is-filled', n > 0);
+        input.value = TYPED.slice(0, n);
+        sync();
       }
     }
     requestAnimationFrame(frame);
