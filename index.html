@@ -82,6 +82,13 @@
   .field .box { display: block; width: 100%; height: 50px; border: 1.5px solid var(--line); border-radius: 0; padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; caret-color: var(--accent); outline: none; transition: border-color 0.2s; }
   .field .box:focus, .field.is-filled .box:focus { border-color: var(--accent); }
   .page p.try { margin: -18px 0 30px; color: var(--muted); }
+  /* a stage not open to the public yet: its name greyed out, as if switched off, a striped "Experimental" band under it */
+  .page.off h2 { color: rgba(20, 20, 20, 0.24); }
+  .page p.experimental { margin: -8px 0 30px; padding: 7px 0; color: #fff; font-weight: 700; letter-spacing: 0.3em;
+    background: repeating-linear-gradient(-45deg, var(--ink) 0 12px, #4a4a4a 12px 24px); }
+  .page p.experimental span { background: var(--ink); padding: 3px 14px; margin-left: 12px; }
+  .pane .band.off line { stroke-dasharray: 4 4; }
+  .pane .band.off text { font-style: italic; }
   .field.is-filled .flabel { top: -4px; left: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
   .field.is-filled .box { border-color: var(--ink); }
 
@@ -121,7 +128,7 @@
 </nav>
 
 <div class="pane" aria-hidden="true"><svg id="rocket" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<p class="hud label" aria-hidden="true"><b class="hud-num">00</b> / <span class="hud-of">05</span><br><span class="hud-name">On the pad</span></p>
+<p class="hud label" aria-hidden="true"><b class="hud-num">00</b> / <span class="hud-of">06</span><br><span class="hud-name">On the pad</span></p>
 
 <main id="top">
   <section class="page" id="pad" data-stop="On the pad">
@@ -168,6 +175,14 @@
     <p data-reveal style="--i:2">JavaFX notices that stand out: a caution-striped banner across a window, a status-bar notice coloured by its kind, and the red sign that says Claude is testing, hands off.</p>
     <div class="facts label" data-reveal style="--i:3"><span>Java 27</span><span>JavaFX 27</span><span>Started December 2026</span></div>
     <a class="btn" href="https://github.com/gd4mn/notification-library" data-reveal style="--i:4">View the repository ↗</a>
+  </section>
+
+  <section class="page off" id="modulator" data-stop="modulator" data-off aria-labelledby="modulator-title">
+    <p class="eyebrow label" data-reveal>Stage 05</p>
+    <h2 id="modulator-title" data-reveal style="--i:1">modulator</h2>
+    <p class="experimental label" data-reveal style="--i:2"><span>Experimental</span></p>
+    <p data-reveal style="--i:3">A desktop editor for tabletop role-playing adventures. Chapters of text, read-alouds, checks and combats; appendices of NPCs, monsters, items and locations whose names link themselves wherever the text mentions them; a theme designer for the cover and the page. It publishes to HTML and PDF, and an AI assistant can help write, but only once you switch that on.</p>
+    <div class="facts label" data-reveal style="--i:4"><span>Java 27</span><span>JavaFX 27</span><span>Started December 2026</span><span>Private for now</span></div>
   </section>
 
   <section class="page" id="capsule" data-stop="The capsule" aria-labelledby="capsule-title">
@@ -303,7 +318,7 @@
     bands = projects.map((page, i) => {
       const s = page.offsetTop + page.offsetHeight / 2 - vh / 2;
       const y = clamp(max - s + vh / 2, shoulder + 40, base - 40);
-      const b = el('g', { class: 'band' }, svg);
+      const b = el('g', { class: 'band' + (page.hasAttribute('data-off') ? ' off' : '') }, svg);
       el('line', { x1: L, x2: R, y1: y - 4, y2: y - 4 }, b);
       el('line', { x1: L, x2: R, y1: y + 4, y2: y + 4 }, b);
       el('line', { class: 'lead', x1: L - 40, x2: L - 10, y1: y, y2: y }, b);
