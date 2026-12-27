@@ -19,11 +19,17 @@
     --font-type: 'Courier Prime', 'Courier New', monospace;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html, body { background: #ffffff; color: var(--ink); margin: 0; }
+  html { background: #ffffff; }
+  body { color: var(--ink); margin: 0; }
   body { font-family: var(--font-type); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .label { font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* A faint rocket blueprint, fixed behind everything: it doesn't scroll. */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: url("blueprint.svg") right center / cover no-repeat; }
+  @media (max-width: 760px) { body::before { opacity: 0.5; } }
 
   .nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 28px; }
   .nav a { text-decoration: none; }

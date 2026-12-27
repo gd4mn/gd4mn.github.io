@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMaxYMid slice">
+  <!-- A faint blueprint behind the entries page: grid, a rocket in section, dimensions, title block. -->
+  <defs>
+    <pattern id="minor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#1f5fbf" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <pattern id="major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#minor)"/>
+      <path d="M100 0H0V100" fill="none" stroke="#1f5fbf" stroke-opacity="0.13" stroke-width="1"/>
+    </pattern>
+    <marker id="tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 5L10 0V10Z" fill="#1f5fbf" fill-opacity="0.45"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#major)"/>
+
+  <g fill="none" stroke="#1f5fbf" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.38" stroke-width="1.5">
+    <!-- centre line -->
+    <path d="M1220 40V960" stroke-dasharray="24 6 4 6" stroke-width="1" stroke-opacity="0.3"/>
+
+    <!-- nose cone -->
+    <path d="M1170 300C1170 210 1195 135 1220 90C1245 135 1270 210 1270 300"/>
+    <path d="M1185 240H1255" stroke-width="1" stroke-opacity="0.25"/>
+    <!-- payload window -->
+    <circle cx="1220" cy="350" r="22"/>
+    <circle cx="1220" cy="350" r="14" stroke-width="1"/>
+    <!-- body tube -->
+    <path d="M1170 300V720M1270 300V720M1170 300H1270"/>
+    <path d="M1170 460H1270M1170 600H1270" stroke-width="1" stroke-opacity="0.3"/>
+    <!-- tank, in section -->
+    <path d="M1185 475H1255V585H1185Z" stroke-width="1" stroke-dasharray="6 4"/>
+    <!-- fins -->
+    <path d="M1170 620L1100 730V780L1170 740"/>
+    <path d="M1270 620L1340 730V780L1270 740"/>
+    <path d="M1212 650H1228V790H1212Z" stroke-width="1"/>
+    <!-- engine bell -->
+    <path d="M1170 720V740H1270V720"/>
+    <path d="M1190 740L1175 800H1265L1250 740"/>
+    <path d="M1175 800H1265" stroke-width="1"/>
+  </g>
+
+  <!-- dimensions -->
+  <g fill="none" stroke="#1f5fbf" stroke-opacity="0.4" stroke-width="1">
+    <path d="M1380 90V800" marker-start="url(#tick)" marker-end="url(#tick)"/>
+    <path d="M1275 90H1390M1275 800H1390" stroke-opacity="0.25"/>
+    <path d="M1170 860H1270" marker-start="url(#tick)" marker-end="url(#tick)"/>
+    <path d="M1170 805V870M1270 805V870" stroke-opacity="0.25"/>
+    <!-- leader to the window -->
+    <path d="M1242 350L1320 300H1420"/>
+    <circle cx="1242" cy="350" r="3" fill="#1f5fbf" fill-opacity="0.45" stroke="none"/>
+    <!-- leader to the tank -->
+    <path d="M1185 530L1060 500H960"/>
+    <circle cx="1185" cy="530" r="3" fill="#1f5fbf" fill-opacity="0.45" stroke="none"/>
+  </g>
+
+  <g font-family="'Courier Prime', 'Courier New', monospace" font-size="14" letter-spacing="2" fill="#1f5fbf" fill-opacity="0.5">
+    <text x="1395" y="450" transform="rotate(90 1395 450)">L = 710</text>
+    <text x="1220" y="890" text-anchor="middle">Ø 100</text>
+    <text x="1325" y="292">VIEWPORT</text>
+    <text x="960" y="492">PROPELLANT</text>
+  </g>
+
+  <!-- title block -->
+  <g transform="translate(1180 905)">
+    <rect width="400" height="76" fill="#ffffff" fill-opacity="0.6" stroke="#1f5fbf" stroke-opacity="0.4"/>
+    <path d="M0 38H400M260 0V76" stroke="#1f5fbf" stroke-opacity="0.3"/>
+    <g font-family="'Courier Prime', 'Courier New', monospace" font-size="13" letter-spacing="2" fill="#1f5fbf" fill-opacity="0.55">
+      <text x="14" y="25">GD4MN · ENTRIES</text>
+      <text x="14" y="63">LAUNCH VEHICLE · SIDE</text>
+      <text x="274" y="25">SHEET 01</text>
+      <text x="274" y="63">SCALE 1:50</text>
+    </g>
+  </g>
+</svg>
