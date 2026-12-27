@@ -54,6 +54,7 @@
   .pane .callout circle { fill: var(--accent); }
   .pane .callout text { font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; fill: var(--ink); }
   .hud { position: fixed; right: 24px; bottom: 24px; z-index: 2; margin: 0; color: var(--muted); line-height: 1.8; text-align: right; }
+  .hud-name { white-space: nowrap; }  /* a long name is set smaller to fit right of the tube (fitHud) */
   .hud b { color: var(--accent); font-weight: 700; }
 
   /* the pages, down the left-hand side: one page per stop */
@@ -120,13 +121,13 @@
 </nav>
 
 <div class="pane" aria-hidden="true"><svg id="rocket" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<p class="hud label" aria-hidden="true"><b class="hud-num">00</b> / <span class="hud-of">04</span><br><span class="hud-name">On the pad</span></p>
+<p class="hud label" aria-hidden="true"><b class="hud-num">00</b> / <span class="hud-of">05</span><br><span class="hud-name">On the pad</span></p>
 
 <main id="top">
   <section class="page" id="pad" data-stop="On the pad">
     <p class="eyebrow label">github.com/gd4mn</p>
     <h1>Small tools,<br><em>carefully</em> made.</h1>
-    <p class="sub">Java and Python, mostly for my own desk: JavaFX inputs whose names float, a bin for unruly fonts, and the configuration that holds a Mac together.</p>
+    <p class="sub">Java and Python, mostly for my own desk: JavaFX inputs whose names float, notices that stand out, a bin for unruly fonts, and the configuration that holds a Mac together.</p>
     <div class="actions">
       <a class="btn solid" href="#local">Start the climb ↓</a>
       <a class="btn" href="https://github.com/gd4mn">Open GitHub ↗</a>
@@ -159,6 +160,14 @@
     <p data-reveal style="--i:2">For shoving fonts into bins.</p>
     <div class="facts label" data-reveal style="--i:3"><span>Python</span><span>Started April 2025</span></div>
     <a class="btn" href="https://github.com/gd4mn/fntbin" data-reveal style="--i:4">View the repository ↗</a>
+  </section>
+
+  <section class="page" id="notification" data-stop="notification-library" aria-labelledby="notification-title">
+    <p class="eyebrow label" data-reveal>Stage 04</p>
+    <h2 id="notification-title" data-reveal style="--i:1">notification-library</h2>
+    <p data-reveal style="--i:2">JavaFX notices that stand out: a caution-striped banner across a window, a status-bar notice coloured by its kind, and the red sign that says Claude is testing, hands off.</p>
+    <div class="facts label" data-reveal style="--i:3"><span>Java 27</span><span>JavaFX 27</span><span>Started December 2026</span></div>
+    <a class="btn" href="https://github.com/gd4mn/notification-library" data-reveal style="--i:4">View the repository ↗</a>
   </section>
 
   <section class="page" id="capsule" data-stop="The capsule" aria-labelledby="capsule-title">
@@ -208,6 +217,13 @@
     for (const k in attrs) n.setAttribute(k, attrs[k]);
     parent.appendChild(n);
     return n;
+  };
+
+  // the HUD's name, smaller when it is too long for the room right of the tube
+  const fitHud = () => {
+    hudName.style.fontSize = '';
+    const room = narrow.matches ? Infinity : 150, wide = hudName.getBoundingClientRect().width;
+    if (wide > room) hudName.style.fontSize = `${parseFloat(getComputedStyle(hudName).fontSize) * room / wide}px`;
   };
 
   const draw = () => {
@@ -292,7 +308,11 @@
       el('line', { x1: L, x2: R, y1: y + 4, y2: y + 4 }, b);
       el('line', { class: 'lead', x1: L - 40, x2: L - 10, y1: y, y2: y }, b);
       const t = el('text', { x: L - 48, y: y + 4, 'text-anchor': 'end' }, b);
-      t.textContent = `${String(i + 1).padStart(2, '0')} ${page.dataset.stop}`;
+      const words = `${String(i + 1).padStart(2, '0')} ${page.dataset.stop}`;
+      t.textContent = words;
+      // a name too long for the room left of the tube is drawn smaller, until it fits
+      const room = L - 56, long = t.getComputedTextLength();
+      if (long > room) t.style.fontSize = `${13 * room / long}px`;
       return b;
     });
     hudOf.textContent = String(pages.length - 1).padStart(2, '0');
@@ -322,6 +342,7 @@
         bands.forEach((b, i) => b.classList.toggle('is-here', projects[i] === pages[stop]));
         hudNum.textContent = String(stop).padStart(2, '0');
         hudName.textContent = pages[stop].dataset.stop;
+        fitHud();
       }
       const mid = floatSec.offsetTop + floatSec.offsetHeight / 2 - vh / 2;
       const n = Math.round(range(s, mid - vh * 0.45, mid - vh * 0.05) * TYPED.length);
