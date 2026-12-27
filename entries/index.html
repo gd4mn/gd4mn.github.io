@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entries · gd4mn</title>
+<meta name="description" content="Entries by gd4mn, newest first.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #141414;
+    --muted: rgba(20, 20, 20, 0.6);
+    --line: rgba(20, 20, 20, 0.16);
+    --accent: #d23f1d;
+    --font-display: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+    --font-type: 'Courier Prime', 'Courier New', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { background: #ffffff; color: var(--ink); margin: 0; }
+  body { font-family: var(--font-type); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .label { font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 28px; }
+  .nav a { text-decoration: none; }
+  .nav .brand { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav .back:hover { color: var(--accent); }
+
+  main { max-width: 760px; padding: 72px clamp(24px, 7vw, 112px) 96px; }
+  .eyebrow { color: var(--accent); margin: 0 0 24px; }
+  h1 { font-family: var(--font-display); font-weight: 500; text-transform: uppercase; font-size: clamp(48px, 6.4vw, 96px); line-height: 0.98; letter-spacing: 0.01em; margin: 0 0 32px; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 48px; }
+
+  /* The list. EditMark keeps the <li> lines below the marker up to date. */
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); counter-reset: entry; }
+  li { border-bottom: 1px solid var(--line); counter-increment: entry; }
+  li a { display: flex; align-items: baseline; gap: 20px; padding: 16px 0; text-decoration: none; transition: color 0.2s, padding 0.2s; }
+  li a::before { content: counter(entry, decimal-leading-zero); color: var(--muted); font-size: 0.8125rem; letter-spacing: 0.12em; min-width: 2.5ch; }
+  li a::after { content: "→"; margin-left: auto; color: var(--muted); transition: color 0.2s, transform 0.2s; }
+  li a:hover { color: var(--accent); padding-left: 6px; }
+  li a:hover::after { color: var(--accent); transform: translateX(4px); }
+  ul:not(:has(li))::after { content: "No entries yet."; display: block; padding: 16px 0; color: var(--muted); }
+
+  .foot { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); margin-top: 96px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    main { padding: 48px 22px 80px; }
+    h1 { font-size: clamp(36px, 10vw, 48px); }
+    .foot { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    li a, li a::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="../">gd4mn</a>
+  <a class="back label" href="../">← Home</a>
+</nav>
+
+<main>
+  <p class="eyebrow label">Entries</p>
+  <h1>Written in <em>EditMark</em></h1>
+  <p class="sub">Plain Markdown, newest first. Each link opens the raw text.</p>
+
+<ul>
+<!-- editmark:entries -->
+<li><a href="2026-12-27-15-30.md">2026-12-27-15-30.md</a></li>
+</ul>
+
+  <footer class="foot label">
+    <span>gd4mn</span>
+    <a href="https://github.com/gd4mn/EditMark">Made with EditMark</a>
+  </footer>
+</main>
+</body>
+</html>
