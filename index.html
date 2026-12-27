@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gd4mn · small tools, carefully made</title>
+<meta name="description" content="gd4mn on GitHub: JavaFX components, font tools and the configuration that holds a Mac together.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
+<style>
+  html, body { background: #ffffff; color: #0b0d12; margin: 0; }
+  :root {
+    --ink: #0b0d12;
+    --muted: rgba(11, 13, 18, 0.56);
+    --line: rgba(11, 13, 18, 0.12);
+    --accent: #d9480f;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --out: cubic-bezier(0.16, 1, 0.3, 1);
+    --pane: min(600px, 44vw);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  body { font-family: var(--font-sans); font-size: 17px; line-height: 1.55; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--accent); }
+  .mono { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+  code { font-family: var(--font-mono); font-size: 0.85em; }
+
+  /* nav */
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 22px 28px; color: #fff; mix-blend-mode: difference; }
+  .nav a { text-decoration: none; }
+  .nav .brand { font-weight: 600; letter-spacing: -0.02em; font-size: 18px; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+
+  /* the rocket, fixed down the right-hand side */
+  .pane { position: fixed; top: 0; right: 0; bottom: 0; width: var(--pane); overflow: hidden; pointer-events: none; z-index: 1; }
+  .pane svg { position: absolute; top: 0; left: 0; width: 100%; height: auto; will-change: transform; }
+  .labels text { font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.14em; text-transform: uppercase; fill: rgba(11, 13, 18, 0.55); }
+  .labels .is-here text { fill: var(--accent); }
+  .labels line { stroke: rgba(11, 13, 18, 0.25); stroke-width: 0.5; }
+  .labels .is-here line { stroke: var(--accent); }
+  .labels circle { fill: rgba(11, 13, 18, 0.4); }
+  .labels .is-here circle { fill: var(--accent); }
+  .hud { position: fixed; left: calc(100% - var(--pane) + 28px); bottom: 24px; z-index: 2; margin: 0; text-align: left; color: var(--muted); line-height: 1.9; }
+  .hud b { color: var(--ink); font-weight: 500; }
+  .hud .stage-name { color: var(--accent); }
+
+  /* the words, down the left-hand side */
+  main { position: relative; z-index: 3; width: calc(100% - var(--pane)); }
+  .leg { min-height: 100svh; display: grid; align-content: center; padding: 120px clamp(24px, 6vw, 96px); }
+  .leg > * { max-width: 600px; }
+  .eyebrow { color: var(--accent); margin: 0 0 26px; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(217, 72, 15, 0.14); flex: none; }
+  h1 { font-weight: 500; font-size: clamp(52px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.04em; margin: 0 0 30px; }
+  h2 { font-weight: 500; font-size: clamp(40px, 5vw, 68px); line-height: 1; letter-spacing: -0.03em; margin: 0 0 22px; }
+  p.sub { color: var(--muted); font-size: clamp(17px, 1.4vw, 20px); margin: 0 0 38px; max-width: 32em; }
+  .leg p { color: var(--muted); margin: 0 0 26px; max-width: 30em; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); margin: 0 0 30px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pill { display: inline-flex; align-items: center; justify-self: start; gap: 10px; padding: 14px 22px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .pill.solid { background: var(--ink); color: #fff; }
+  .pill.solid:hover { background: var(--accent); }
+  .pill.ghost { border: 1px solid var(--line); }
+  .pill.ghost:hover { border-color: var(--ink); }
+  .leg .cue { margin: 56px 0 0; color: var(--muted); }
+
+  /* the float-library field, played by the scroll */
+  .field { position: relative; padding-top: 18px; margin: 0 0 30px; max-width: 420px; }
+  .field .label { position: absolute; left: 16px; top: 33px; color: var(--muted); font-size: 16px; transition: top 0.35s var(--out), left 0.35s var(--out), font-size 0.35s var(--out), color 0.35s; }
+  .field .box { height: 50px; border: 1px solid var(--line); border-radius: 6px; padding: 0 16px; display: flex; align-items: center; font-size: 16px; background: #fff; }
+  .field .caret { width: 1px; height: 20px; background: var(--accent); margin-left: 1px; }
+  .field.is-filled .label { top: -2px; left: 2px; font-size: 12px; color: var(--accent); }
+  .field.is-filled .box { border-color: rgba(217, 72, 15, 0.55); }
+
+  .foot { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); margin-top: 96px; padding-top: 22px; border-top: 1px solid var(--line); }
+
+  /* reveals */
+  .js [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 0.8s var(--out), transform 0.8s var(--out); transition-delay: calc(var(--i, 0) * 70ms); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    :root { --pane: 140px; }
+    .labels { display: none; }
+    .nav ul { gap: 16px; }
+    .leg { padding: 110px 18px 110px 22px; }
+    h1 { font-size: clamp(42px, 11vw, 56px); }
+    h2 { font-size: clamp(34px, 9vw, 44px); }
+    .hud { display: none; }
+    .foot { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .field .label { transition: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top">gd4mn</a>
+  <ul>
+    <li><a href="#fntbin" class="mono">Work</a></li>
+    <li><a href="https://github.com/gd4mn" class="mono">GitHub ↗</a></li>
+  </ul>
+</nav>
+
+<div class="pane" aria-hidden="true">
+  <svg id="rocket" viewBox="-170 -20 305 1150" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="shade" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity="0.2" />
+        <stop offset="0.2" stop-color="#000" stop-opacity="0.03" />
+        <stop offset="0.42" stop-color="#000" stop-opacity="0" />
+        <stop offset="0.75" stop-color="#000" stop-opacity="0.07" />
+        <stop offset="1" stop-color="#000" stop-opacity="0.3" />
+      </linearGradient>
+      <linearGradient id="metal" x1="0" x2="1">
+        <stop offset="0" stop-color="#9aa0a9" />
+        <stop offset="0.35" stop-color="#eef0f3" />
+        <stop offset="0.6" stop-color="#c9cdd3" />
+        <stop offset="1" stop-color="#7d838c" />
+      </linearGradient>
+      <linearGradient id="bell" x1="0" x2="1">
+        <stop offset="0" stop-color="#3d4148" />
+        <stop offset="0.3" stop-color="#1a1c20" />
+        <stop offset="0.55" stop-color="#5a5f68" />
+        <stop offset="1" stop-color="#101114" />
+      </linearGradient>
+    </defs>
+
+    <!-- ground -->
+    <line x1="-170" x2="135" y1="1101" y2="1101" stroke="#d4d7dc" stroke-width="0.8" />
+
+    <g stroke="#c3c7cd" stroke-width="0.5" stroke-linejoin="round">
+      <!-- F-1 engines: two outer bells, then the centre one in front -->
+      <path fill="url(#bell)" d="M13 1040 C 12.5 1066, 7 1084, 3 1098 L 35 1098 C 31 1084, 25.5 1066, 25 1040 Z" />
+      <path fill="url(#bell)" d="M76 1040 C 75.5 1066, 70 1084, 66 1098 L 98 1098 C 94 1084, 88.5 1066, 88 1040 Z" />
+      <path fill="url(#bell)" d="M44.5 1040 C 44 1066, 38.5 1084, 34.5 1100 L 66.5 1100 C 62.5 1084, 57 1066, 56.5 1040 Z" />
+      <rect x="-6" y="1034" width="113" height="7" fill="#3a3d43" />
+
+      <!-- fins and engine fairings -->
+      <path fill="#fff" d="M-4 1010 L -24 1032 L -24 1042 L -6 1040 Z" />
+      <path fill="#fff" d="M105 1010 L 125 1032 L 125 1042 L 107 1040 Z" />
+      <path fill="#fff" d="M0 998 L 17 998 L 17 1034 L -6 1034 Z" />
+      <path fill="#fff" d="M84 998 L 101 998 L 107 1034 L 84 1034 Z" />
+      <rect x="17" y="998" width="67" height="36" fill="#fff" />
+      <rect x="17" y="1016" width="67" height="18" fill="#16181c" />
+      <rect x="0" y="998" width="17" height="36" fill="url(#shade)" stroke="none" />
+
+      <!-- first stage, S-IC -->
+      <rect x="0" y="783" width="101" height="215" fill="#fff" />
+      <rect x="0" y="783" width="50.5" height="15" fill="#111316" />
+      <rect x="0" y="888" width="50.5" height="24" fill="#111316" />
+      <rect x="0" y="912" width="14" height="86" fill="#111316" />
+      <rect x="50.5" y="912" width="14" height="86" fill="#111316" />
+      <g stroke="none">
+        <rect x="62" y="804" width="18" height="11" fill="#fff" />
+        <g fill="#b22234"><rect x="62" y="804" width="18" height="1.57" /><rect x="62" y="807.14" width="18" height="1.57" /><rect x="62" y="810.29" width="18" height="1.57" /><rect x="62" y="813.43" width="18" height="1.57" /></g>
+        <rect x="62" y="804" width="7.5" height="6.3" fill="#3c3b6e" />
+        <text x="71" y="822" transform="rotate(90 71 822)" font-family="Inter, sans-serif" font-weight="700" font-size="6.2" letter-spacing="1.3" fill="#111316">UNITED STATES</text>
+      </g>
+      <rect x="0" y="783" width="101" height="215" fill="url(#shade)" stroke="none" />
+
+      <!-- interstage and second stage, S-II -->
+      <rect x="0" y="478" width="101" height="305" fill="#fff" />
+      <line x1="0" x2="101" y1="727" y2="727" />
+      <line x1="0" x2="101" y1="600" y2="600" stroke-opacity="0.5" />
+      <rect x="0" y="478" width="101" height="305" fill="url(#shade)" stroke="none" />
+
+      <!-- S-II / S-IVB interstage and third stage, S-IVB -->
+      <path fill="#fff" d="M17.5 440 L 83.5 440 L 101 478 L 0 478 Z" />
+      <rect x="17.5" y="297" width="66" height="143" fill="#fff" />
+      <rect x="17.5" y="424" width="33" height="16" fill="#111316" />
+      <rect x="17.5" y="297" width="66" height="143" fill="url(#shade)" stroke="none" />
+      <path fill="url(#shade)" stroke="none" d="M17.5 440 L 83.5 440 L 101 478 L 0 478 Z" />
+
+      <!-- instrument unit -->
+      <rect x="17.5" y="291" width="66" height="6" fill="url(#metal)" />
+
+      <!-- lunar module adapter -->
+      <path fill="#fff" d="M31 207 L 70 207 L 83.5 291 L 17.5 291 Z" />
+      <path fill="url(#shade)" stroke="none" d="M31 207 L 70 207 L 83.5 291 L 17.5 291 Z" />
+      <line x1="50.5" x2="50.5" y1="207" y2="291" stroke-opacity="0.6" />
+
+      <!-- service module -->
+      <rect x="31" y="132" width="39" height="75" fill="url(#metal)" />
+      <rect x="27" y="146" width="4" height="8" fill="url(#metal)" />
+      <rect x="70" y="146" width="4" height="8" fill="url(#metal)" />
+      <line x1="31" x2="70" y1="170" y2="170" stroke-opacity="0.6" />
+
+      <!-- command module under its cover -->
+      <path fill="#fff" d="M46 100 L 55 100 L 70 132 L 31 132 Z" />
+      <path fill="url(#shade)" stroke="none" d="M46 100 L 55 100 L 70 132 L 31 132 Z" />
+
+      <!-- launch escape tower -->
+      <g fill="none" stroke="#b5321b" stroke-width="0.9">
+        <path d="M46.5 58 L 40 100 M54.5 58 L 61 100 M46.5 58 L 61 100 M54.5 58 L 40 100 M44.8 72 L 56.2 72 M43 86 L 58 86" />
+      </g>
+      <rect x="47.2" y="8" width="6.6" height="46" fill="#f4f5f7" />
+      <path fill="#d6d9de" d="M47.2 54 L 53.8 54 L 55.5 59 L 45.5 59 Z" />
+      <path fill="#2a2d33" d="M50.5 -6 L 53.8 8 L 47.2 8 Z" />
+    </g>
+
+    <!-- labels: what you're looking at -->
+    <g class="labels">
+      <g data-from="-20" data-to="100"><line x1="-50" x2="42" y1="62" y2="62" /><circle cx="42" cy="62" r="1.2" /><text x="-54" y="64.5" text-anchor="end">Launch escape tower</text></g>
+      <g data-from="100" data-to="132"><line x1="-50" x2="38" y1="118" y2="118" /><circle cx="38" cy="118" r="1.2" /><text x="-54" y="120.5" text-anchor="end">Command module</text></g>
+      <g data-from="132" data-to="207"><line x1="-50" x2="31" y1="182" y2="182" /><circle cx="31" cy="182" r="1.2" /><text x="-54" y="184.5" text-anchor="end">Service module</text></g>
+      <g data-from="207" data-to="297"><line x1="-50" x2="23" y1="250" y2="250" /><circle cx="23" cy="250" r="1.2" /><text x="-54" y="252.5" text-anchor="end">Lunar module adapter</text></g>
+      <g data-from="297" data-to="478"><line x1="-50" x2="17.5" y1="368" y2="368" /><circle cx="17.5" cy="368" r="1.2" /><text x="-54" y="370.5" text-anchor="end">Third stage · S-IVB</text></g>
+      <g data-from="478" data-to="783"><line x1="-50" x2="0" y1="620" y2="620" /><circle cx="0" cy="620" r="1.2" /><text x="-54" y="622.5" text-anchor="end">Second stage · S-II</text></g>
+      <g data-from="783" data-to="1034"><line x1="-50" x2="0" y1="880" y2="880" /><circle cx="0" cy="880" r="1.2" /><text x="-54" y="882.5" text-anchor="end">First stage · S-IC</text></g>
+      <g data-from="1034" data-to="1130"><line x1="-50" x2="10" y1="1070" y2="1070" /><circle cx="10" cy="1070" r="1.2" /><text x="-54" y="1072.5" text-anchor="end">Five F-1 engines</text></g>
+    </g>
+  </svg>
+</div>
+
+<p class="hud mono" aria-hidden="true"><span class="long">Height </span><b class="alt">000.0</b> m <span class="long">of 110.6 m</span><br><span class="stage-name">Five F-1 engines</span></p>
+
+<main id="top">
+  <section class="leg" id="pad">
+    <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>github.com/gd4mn</p>
+    <h1>Small tools,<br><span class="serif">carefully</span> made.</h1>
+    <p class="sub">Java and Python, mostly for my own desk: JavaFX inputs whose names float, a bin for unruly fonts, and the configuration that holds a Mac together.</p>
+    <div class="actions">
+      <a class="pill solid" href="#fntbin">Start the climb ↓</a>
+      <a class="pill ghost" href="https://github.com/gd4mn">Open GitHub ↗</a>
+    </div>
+    <p class="cue mono">3 public repositories · Scroll to climb</p>
+  </section>
+
+  <section class="leg" id="fntbin" aria-labelledby="fntbin-title">
+    <p class="eyebrow mono" data-reveal><span class="dot" aria-hidden="true"></span>First stage</p>
+    <h2 id="fntbin-title" data-reveal style="--i:1">fntbin</h2>
+    <p data-reveal style="--i:2">For shoving fonts into bins.</p>
+    <div class="facts mono" data-reveal style="--i:3"><span>Python</span><span>Started April 2025</span></div>
+    <a class="pill ghost" href="https://github.com/gd4mn/fntbin" data-reveal style="--i:4">View the repository ↗</a>
+  </section>
+
+  <section class="leg" id="local" aria-labelledby="local-title">
+    <p class="eyebrow mono" data-reveal><span class="dot" aria-hidden="true"></span>Second stage</p>
+    <h2 id="local-title" data-reveal style="--i:1">local</h2>
+    <p data-reveal style="--i:2">Configuration files and user libraries. One setup script links it into <code>~/.local</code> and <code>~/.config</code>.</p>
+    <div class="facts mono" data-reveal style="--i:3"><span>Python</span><span>Started April 2025</span><span>Still growing</span></div>
+    <a class="pill ghost" href="https://github.com/gd4mn/local" data-reveal style="--i:4">View the repository ↗</a>
+  </section>
+
+  <section class="leg" id="float" aria-labelledby="float-title">
+    <p class="eyebrow mono" data-reveal><span class="dot" aria-hidden="true"></span>Third stage</p>
+    <h2 id="float-title" data-reveal style="--i:1">float-library</h2>
+    <p data-reveal style="--i:2">JavaFX inputs whose name sits inside them while empty, then slides up once you type. With frames and labels drawn to match, so a whole form shares one look.</p>
+    <div class="field" aria-hidden="true" data-reveal style="--i:3"><span class="label">Module name</span><div class="box"><span class="typed"></span><span class="caret"></span></div></div>
+    <div class="facts mono" data-reveal style="--i:4"><span>Java 27</span><span>JavaFX 27</span><span>Started December 2026</span></div>
+    <a class="pill ghost" href="https://github.com/gd4mn/float-library" data-reveal style="--i:5">View the repository ↗</a>
+  </section>
+
+  <section class="leg" id="capsule" aria-labelledby="capsule-title">
+    <p class="eyebrow mono" data-reveal><span class="dot" aria-hidden="true"></span>The capsule</p>
+    <h2 id="capsule-title" data-reveal style="--i:1">More on the <span class="serif">bench</span>.</h2>
+    <p data-reveal style="--i:2">Everything public lives at github.com/gd4mn. The next stage is being built.</p>
+    <div class="actions" data-reveal style="--i:3"><a class="pill solid" href="https://github.com/gd4mn">Follow on GitHub ↗</a></div>
+    <div class="foot mono"><span>© 2026 gd4mn · Saturn V drawn by hand, not to the rivet</span><a href="#top">Back to the pad ↑</a></div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const range = (v, a, b) => clamp((v - a) / (b - a));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* one loop */
+  const lenis = !reduced && window.Lenis ? new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 }) : null;
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target || !lenis) return;
+    e.preventDefault();
+    lenis.scrollTo(a.getAttribute('href') === '#top' ? 0 : target, { duration: 1.8 });
+  }));
+
+  /* the climb
+     The rocket is drawn in tenths of a metre: y = 0 is the tip, y = 1100 the bottom of the engines.
+     Scrolling maps, piece by piece, to the height on the vehicle shown at the middle of the screen:
+     top of page → the engines on the pad; each project section → its stage; end of page → the capsule. */
+  const svg = document.querySelector('#rocket');
+  const pane = document.querySelector('.pane');
+  const alt = document.querySelector('.alt');
+  const stageName = document.querySelector('.stage-name');
+  const labels = [...svg.querySelectorAll('.labels > g')].map((g) => ({ g, from: +g.dataset.from, to: +g.dataset.to, name: g.querySelector('text').textContent }));
+  const STAGES = [['#fntbin', 890], ['#local', 620], ['#float', 368]];
+  const narrow = matchMedia('(max-width: 760px)');
+  let anchors = [], scale = 1, vbY = -20, vh = innerHeight, lastY = null, lastLabel = null;
+
+  const layout = () => {
+    svg.setAttribute('viewBox', narrow.matches ? '-10 -20 121 1150' : '-170 -20 305 1150');
+    const [, y0, w] = svg.getAttribute('viewBox').split(' ').map(Number);
+    vbY = y0;
+    vh = innerHeight;
+    scale = pane.clientWidth / w;
+    const half = vh / 2 / scale;
+    const start = 1112 - half;                      // engines resting on the bottom of the screen
+    const end = vbY + (vh / 2 - 84) / scale;        // the tip just under the nav
+    const max = Math.max(1, document.documentElement.scrollHeight - vh);
+    const lo = Math.min(start, end), hi = Math.max(start, end);
+    anchors = [[0, start]];
+    for (const [sel, y] of STAGES) {
+      const el = document.querySelector(sel);
+      anchors.push([el.offsetTop + el.offsetHeight / 2 - vh / 2, clamp(y, lo, hi)]);
+    }
+    anchors.push([max, end]);
+    for (let i = 1; i < anchors.length; i++) anchors[i][1] = Math.min(anchors[i][1], anchors[i - 1][1]);
+    lastY = null;
+  };
+
+  const centreFor = (s) => {
+    for (let i = 1; i < anchors.length; i++) {
+      const [s0, y0] = anchors[i - 1], [s1, y1] = anchors[i];
+      if (s <= s1) return y0 + (y1 - y0) * range(s, s0, s1);
+    }
+    return anchors[anchors.length - 1][1];
+  };
+
+  /* the float-library field types as its section reaches the middle */
+  const floatSec = document.querySelector('#float');
+  const field = floatSec.querySelector('.field');
+  const typed = floatSec.querySelector('.typed');
+  const TYPED = 'Goblin Hollow';
+  let chars = -1;
+
+  const frame = (t) => {
+    lenis?.raf(t);
+    const s = window.scrollY;
+    const y = centreFor(s);
+    if (y !== lastY) {
+      lastY = y;
+      svg.style.transform = `translate3d(0, ${(vh / 2 - (y - vbY) * scale).toFixed(2)}px, 0)`;
+      alt.textContent = clamp((1100 - y) / 10, 0, 110.6).toFixed(1).padStart(5, '0');
+      const here = labels.find((l) => y >= l.from && y < l.to) || labels[labels.length - 1];
+      if (here !== lastLabel) {
+        lastLabel?.g.classList.remove('is-here');
+        here.g.classList.add('is-here');
+        stageName.textContent = here.name;
+        lastLabel = here;
+      }
+    }
+    const mid = floatSec.offsetTop + floatSec.offsetHeight / 2 - vh / 2;
+    const n = Math.round(range(s, mid - vh * 0.45, mid - vh * 0.05) * TYPED.length);
+    if (n !== chars) {
+      chars = n;
+      typed.textContent = TYPED.slice(0, n);
+      field.classList.toggle('is-filled', n > 0);
+    }
+    requestAnimationFrame(frame);
+  };
+
+  layout();
+  addEventListener('resize', layout);
+  document.fonts?.ready.then(layout);
+  requestAnimationFrame(frame);
+
+  /* reveals */
+  const targets = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px' });
+    targets.forEach((el) => io.observe(el));
+  } else targets.forEach((el) => el.classList.add('is-in'));
+})();
+</script>
+</body>
+</html>
