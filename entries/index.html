@@ -52,6 +52,18 @@
   li a:hover::after { color: var(--accent); transform: translateX(4px); }
   ul:not(:has(li))::after { content: "No entries yet."; display: block; padding: 16px 0; color: var(--muted); }
 
+  /* The Markdown quick reference, below the list. */
+  .ref { margin-top: 96px; }
+  .ref h2 { font-family: var(--font-display); font-weight: 500; text-transform: uppercase; font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.05; letter-spacing: 0.02em; margin: 0 0 16px; }
+  .ref h2 em { font-style: italic; color: var(--accent); }
+  .ref p { color: var(--muted); margin: 0 0 24px; }
+  .ref table { width: 100%; border-collapse: collapse; border-top: 1.5px solid var(--ink); }
+  .ref th, .ref td { text-align: left; vertical-align: baseline; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); }
+  .ref th { color: var(--muted); font-weight: 400; }
+  .ref code { font-family: var(--font-type); white-space: pre; color: var(--accent); }
+  .ref .note { margin: 24px 0 0; }
+
   .foot { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); margin-top: 96px; padding-top: 18px; border-top: 1px solid var(--line); }
 
   @media (max-width: 760px) {
@@ -81,6 +93,33 @@
 <li><a href="2026-12-28-02-21.md">2026-12-28-02-21.md</a></li>
 <li><a href="2026-12-27-15-30.md">2026-12-27-15-30.md</a></li>
 </ul>
+
+  <section class="ref" aria-labelledby="ref-title">
+    <p class="eyebrow label">Quick reference</p>
+    <h2 id="ref-title">Mark<em>down</em></h2>
+    <p>The blog renders entries with <a href="https://marked.js.org">marked.js</a> (GitHub-flavored Markdown).</p>
+    <table>
+      <thead><tr><th class="label" scope="col">You write</th><th class="label" scope="col">You get</th></tr></thead>
+      <tbody>
+      <tr><td><code>**bold**</code></td><td><strong>bold</strong></td></tr>
+      <tr><td><code>*italic*</code></td><td><em>italic</em></td></tr>
+      <tr><td><code>***bold italic***</code></td><td><strong><em>bold italic</em></strong></td></tr>
+      <tr><td><code>&lt;u&gt;underline&lt;/u&gt;</code></td><td><u>underline</u></td></tr>
+      <tr><td><code>~~struck~~</code></td><td><s>struck</s></td></tr>
+      <tr><td><code>`code`</code></td><td><code>code</code></td></tr>
+      <tr><td><code>[link](https://example.com)</code></td><td>a link</td></tr>
+      <tr><td><code>![alt text](picture.png)</code></td><td>an image</td></tr>
+      <tr><td><code># Heading … #### Heading</code></td><td>headings, largest to smallest</td></tr>
+      <tr><td><code>- item  or  1. item</code></td><td>a bulleted or numbered list</td></tr>
+      <tr><td><code>- [ ] task  /  - [x] done</code></td><td>a checklist</td></tr>
+      <tr><td><code>&gt; quoted</code></td><td>a block quote</td></tr>
+      <tr><td><code>---</code></td><td>a horizontal rule (on its own line)</td></tr>
+      <tr><td><code>```  …  ```</code></td><td>a code block (each fence on its own line)</td></tr>
+      <tr><td><code>\*not italic\*</code></td><td>*not italic* (a backslash shows the character as is)</td></tr>
+      </tbody>
+    </table>
+    <p class="note">A single line break stays a line break; a blank line starts a new paragraph.</p>
+  </section>
 
   <footer class="foot label">
     <span>gd4mn</span>
