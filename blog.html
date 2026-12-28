@@ -57,6 +57,19 @@
   .entry .body { max-height: calc(100svh - 470px); min-height: 4em; overflow: auto; }
   .entry .body p { margin: 0 0 1.1em; }
   .entry .body strong { font-weight: 700; }
+  .entry .body h1, .entry .body h2, .entry .body h3, .entry .body h4 { font-family: var(--font-display); font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.2; margin: 1.4em 0 0.6em; }
+  .entry .body h1 { font-size: 1.6em; } .entry .body h2 { font-size: 1.35em; } .entry .body h3, .entry .body h4 { font-size: 1.1em; }
+  .entry .body > :first-child { margin-top: 0; }
+  .entry .body ul, .entry .body ol { margin: 0 0 1.1em; padding-left: 1.6em; }
+  .entry .body li { margin: 0 0 0.3em; }
+  .entry .body blockquote { margin: 0 0 1.1em; padding-left: 1em; border-left: 2px solid var(--accent); color: var(--muted); }
+  .entry .body code { font-family: var(--font-type); background: rgba(20, 20, 20, 0.06); padding: 0 0.25em; }
+  .entry .body pre { margin: 0 0 1.1em; padding: 0.8em 1em; overflow-x: auto; background: rgba(20, 20, 20, 0.06); }
+  .entry .body pre code { background: none; padding: 0; }
+  .entry .body a { color: var(--accent); }
+  .entry .body hr { border: 0; border-top: 1px solid var(--line); margin: 1.6em 0; }
+  .entry .body img { max-width: 100%; }
   .entry .source { margin: 28px 0 0; color: var(--muted); }
   .entry .source a { text-decoration: none; border-bottom: 1px solid var(--line); }
   .entry .source a:hover { color: var(--accent); border-color: var(--accent); }
@@ -106,6 +119,7 @@
 <p class="counter label" id="counter" hidden></p>
 <p class="cue label" id="cue" hidden>Scroll ↓</p>
 
+<script src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.js"></script>
 <script>
   // The blog reads its list of entries from entries/index.html, the page
   // EditMark keeps up to date, so every saved entry shows up here by itself.
@@ -125,19 +139,10 @@
     return m[4] ? `${day} · ${m[4]}:${m[5]}` : day;
   }
 
-  // The Markdown EditMark writes: **bold**, *italic*, <u>underline</u>.
-  // Everything else is shown as plain text; blank lines make paragraphs.
+  // Entries are Markdown, rendered by marked.js. Inline HTML such as
+  // EditMark's <u>underline</u> passes through; single line breaks are kept.
   function render(markdown) {
-    const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    return markdown.trim().split(/\n\s*\n/).map(paragraph => {
-      const html = escape(paragraph)
-        .replace(/&lt;u&gt;/g, '<u>').replace(/&lt;\/u&gt;/g, '</u>')
-        .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.+?)\*/g, '<em>$1</em>')
-        .replace(/\n/g, '<br>');
-      return `<p>${html}</p>`;
-    }).join('');
+    return marked.parse(markdown.trim(), { gfm: true, breaks: true });
   }
 
   async function entryNames() {
