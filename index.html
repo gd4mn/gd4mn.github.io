@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;1,500&family=Courier+Prime:wght@400;700&family=Michroma&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
 <style>
   html, body { background: #ffffff; color: #141414; margin: 0; }
@@ -82,6 +82,8 @@
   .field .box { display: block; width: 100%; height: 50px; border: 1.5px solid var(--line); border-radius: 0; padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; caret-color: var(--accent); outline: none; transition: border-color 0.2s; }
   .field .box:focus, .field.is-filled .box:focus { border-color: var(--accent); }
   .page p.try { margin: -18px 0 30px; color: var(--muted); }
+  /* Modulator NEON:'s name, in the space-age lettering of the 1960s (Michroma, after Microgramma); it is a wide face, so set smaller */
+  #neon h2 { font-family: 'Michroma', 'Microgramma', 'Eurostile', var(--font-display); font-weight: 400; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.15; letter-spacing: 0; }
   /* a stage not open to the public yet: its name greyed out, as if switched off, a striped "Experimental" band under it */
   .page.off h2 { color: rgba(20, 20, 20, 0.24); }
   .page p.experimental { margin: -8px 0 30px; padding: 7px 0; color: #fff; font-weight: 700; letter-spacing: 0.3em;
@@ -108,6 +110,7 @@
     .page { padding: 110px 16px 110px 22px; }
     h1 { font-size: clamp(36px, 10vw, 48px); }
     h2 { font-size: clamp(34px, 9.5vw, 46px); }
+    #neon h2 { font-size: clamp(22px, 7.4vw, 38px); }
     body { font-size: 16px; }
     .btn { letter-spacing: 0.08em; padding: 13px 16px; }
     .foot { flex-direction: column; }
@@ -128,7 +131,7 @@
 </nav>
 
 <div class="pane" aria-hidden="true"><svg id="rocket" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<p class="hud label" aria-hidden="true"><b class="hud-num">00</b> / <span class="hud-of">08</span><br><span class="hud-name">On the pad</span></p>
+<p class="hud label" aria-hidden="true"><b class="hud-num">00</b> / <span class="hud-of">09</span><br><span class="hud-name">On the pad</span></p>
 
 <main id="top">
   <section class="page" id="pad" data-stop="On the pad">
@@ -194,8 +197,16 @@
     <div class="facts label" data-reveal style="--i:4"><span>Java 27</span><span>JavaFX 27</span><span>Started December 2026</span><span>Private for now</span></div>
   </section>
 
-  <section class="page off" id="pngbin" data-stop="pngbin" data-off aria-labelledby="pngbin-title">
+  <section class="page off" id="neon" data-stop="modulator neon:" data-off aria-labelledby="neon-title">
     <p class="eyebrow label" data-reveal>Stage 07</p>
+    <h2 id="neon-title" data-reveal style="--i:1">modulator neon:</h2>
+    <p class="experimental label" data-reveal style="--i:2"><span>Experimental</span></p>
+    <p data-reveal style="--i:3">Modulator after dark: an edition of its own, for adventures in a near-future city. The same editor and reader in black and red, with stat blocks, checks and rewards worded for the genre. It works out an NPC's wounds from the numbers you type, and publishes to HTML, PDF and EPUB.</p>
+    <div class="facts label" data-reveal style="--i:4"><span>Java 27</span><span>JavaFX 27</span><span>Started December 2026</span><span>Private for now</span></div>
+  </section>
+
+  <section class="page off" id="pngbin" data-stop="pngbin" data-off aria-labelledby="pngbin-title">
+    <p class="eyebrow label" data-reveal>Stage 08</p>
     <h2 id="pngbin-title" data-reveal style="--i:1">pngbin</h2>
     <p class="experimental label" data-reveal style="--i:2"><span>Experimental</span></p>
     <p data-reveal style="--i:3">A desktop app for sorting pictures. It shows the images from your source folders one at a time, and files each one into a target folder with a single keystroke. It learns from how you file and suggests a folder for the next one, all on your Mac: nothing is ever sent anywhere.</p>
@@ -203,7 +214,7 @@
   </section>
 
   <section class="page off" id="bulldog" data-stop="bulldog" data-off aria-labelledby="bulldog-title">
-    <p class="eyebrow label" data-reveal>Stage 08</p>
+    <p class="eyebrow label" data-reveal>Stage 09</p>
     <h2 id="bulldog-title" data-reveal style="--i:1">bulldog</h2>
     <p class="experimental label" data-reveal style="--i:2"><span>Experimental</span></p>
     <p data-reveal style="--i:3">Blog website software, in the spirit of WordPress: posts, tags and the people who write them, on a small PHP framework. Very much under construction.</p>
